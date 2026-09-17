@@ -1,0 +1,44 @@
+{
+  "name": "jarvis",
+  "version": "0.1.0",
+  "description": "A personal JARVIS-style desktop AI assistant",
+  "main": "out/main/index.js",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "predev": "npm run build:mcp",
+    "dev": "electron-vite dev",
+    "prebuild": "npm run build:mcp",
+    "build": "electron-vite build",
+    "build:mcp": "tsc -p tsconfig.mcp.json",
+    "preview": "electron-vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.mcp.json"
+  },
+  "dependencies": {
+    "@azure/msal-node": "^5.4.3",
+    "@modelcontextprotocol/sdk": "^1.30.0",
+    "cross-spawn": "^7.0.6",
+    "framer-motion": "^12.43.0",
+    "googleapis": "^174.0.0",
+    "node-global-key-listener": "^0.3.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/cross-spawn": "^6.0.6",
+    "@types/node": "^22.10.2",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^33.2.1",
+    "electron-vite": "^2.3.0",
+    "playwright-core": "^1.62.1",
+    "typescript": "^5.7.2",
+    "vite": "^5.4.11"
+  },
+  "allowScripts": {
+    "electron@33.4.11": true,
+    "esbuild@0.21.5": true
+  }
+}
